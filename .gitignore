@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+_bundle.js
+_bundle.css
+extract.py
+gen_icons.py
