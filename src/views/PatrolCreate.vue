@@ -44,8 +44,7 @@ const submit = () => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.Patrol.Create)
-    return router.push({ name: "Home" });
+  if (!settings.permissions.Patrol.Create) return router.push({ name: "Home" });
   fetchNui("Units", { Select: true })
     .then((res) => {
       if (!res || res.length <= 0) return;

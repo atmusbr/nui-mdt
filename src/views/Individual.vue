@@ -42,7 +42,8 @@ const user = ref({
 });
 const historical = ref([]);
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const formatServices = (value) => (1 === value ? "serviço" : "serviços");
@@ -119,12 +120,14 @@ const clearRecords = () => {
 };
 
 const changeAvatar = () => {
-  fetchNui("Avatar", { Passport: id }).finally(() => (settings.display = false));
+  fetchNui("Avatar", { Passport: id }).finally(
+    () => (settings.display = false),
+  );
 };
 
 const typeLabel = (type) =>
-  ({ arrest: "Prisão", fine: "Multa", warning: "Advertência" }[type] ||
-  "Indefinido");
+  ({ arrest: "Prisão", fine: "Multa", warning: "Advertência" })[type] ||
+  "Indefinido";
 
 onMounted(() => {
   loading.value = true;
@@ -184,8 +187,7 @@ onMounted(() => {
               <Container class="px-6 flex flex-col justify-center">
                 <p class="text-white/50 text-xs">Multas Pendentes</p>
                 <p class="truncate">
-                  {{ theme.currency
-                  }}{{ formatNumber(user.Fines) }}
+                  {{ theme.currency }}{{ formatNumber(user.Fines) }}
                 </p>
               </Container>
               <Container class="px-6 flex flex-col justify-center">
@@ -269,7 +271,9 @@ onMounted(() => {
                 class="flex-1 flex flex-col overflow-hidden overflow-y-auto scrollbar-hide"
               >
                 <div
-                  v-for="item in [...historical].sort((a, b) => b.Date - a.Date)"
+                  v-for="item in [...historical].sort(
+                    (a, b) => b.Date - a.Date,
+                  )"
                   :key="item.Id"
                   class="flex items-center w-full odd:bg-white/5 odd:rounded"
                 >
@@ -291,9 +295,7 @@ onMounted(() => {
                       <template v-if="item.Arrest && item.Fine"> / </template>
                       <template v-if="item.Fine"
                         >{{ theme.currency
-                        }}{{
-                          formatNumber(item.Fine)
-                        }}</template
+                        }}{{ formatNumber(item.Fine) }}</template
                       >
                     </template>
                     <template v-else>-</template>
@@ -339,12 +341,18 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja alterar o status do porte de armas de
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ user.Name }}</strong
           >
           para
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ user.Firearms ? "Não" : "Sim" }}</strong
           >?
         </p>
@@ -363,12 +371,18 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja alterar o status da licença de aviação de
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ user.Name }}</strong
           >
           para
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ user.Flyingarms ? "Não" : "Sim" }}</strong
           >?
         </p>
@@ -409,7 +423,10 @@ onMounted(() => {
           }}
           da data
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ formatDate(record.Date || 0) }}</strong
           >?
         </p>
@@ -428,7 +445,10 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja remover todos os registros de
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ user.Name }}</strong
           >?
         </p>

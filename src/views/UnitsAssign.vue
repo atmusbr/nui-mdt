@@ -27,7 +27,8 @@ const selected = computed(() =>
   officers.value.find((e) => e.Passport === selectedPassport.value),
 );
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const assign = () => {
@@ -151,11 +152,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="removing"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja remover a unidade policial do oficial
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Name }}</strong
           >?
         </p>

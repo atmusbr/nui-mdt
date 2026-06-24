@@ -77,8 +77,7 @@ onMounted(() => {
           <div class="flex items-start justify-between">
             <p>
               <span class="text-white/50">Multa:</span>
-              {{ theme.currency
-              }}{{ formatNumber(record.Fine) }}
+              {{ theme.currency }}{{ formatNumber(record.Fine) }}
             </p>
             <p class="text-white/50">
               {{ record.Date ? formatDate(record.Date) : record.Date }}

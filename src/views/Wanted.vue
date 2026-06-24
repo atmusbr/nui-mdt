@@ -70,7 +70,10 @@ onMounted(() => {
       </template>
     </PageTitle>
     <Loading v-if="loading" text="Buscando procurados no sistema..." />
-    <Empty v-else-if="wanteds.length <= 0" text="Nenhum procurado registrado." />
+    <Empty
+      v-else-if="wanteds.length <= 0"
+      text="Nenhum procurado registrado."
+    />
     <div v-else class="flex-1 flex flex-col overflow-hidden">
       <div class="flex items-center w-full text-white/50">
         <div class="p-3 text-center w-[7.5%] min-w-[7.5%]">#</div>
@@ -135,7 +138,8 @@ onMounted(() => {
               'font-extrabold',
               theme.grayscale ? 'text-white' : 'text-main',
             ]"
-            >#{{ current.Citizen.Passport }} - {{ current.Citizen.Name }}</strong
+            >#{{ current.Citizen.Passport }} -
+            {{ current.Citizen.Name }}</strong
           >
           da lista de procurados?
         </p>

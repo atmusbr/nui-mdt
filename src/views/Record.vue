@@ -23,13 +23,17 @@ const passport = parseInt(
     : route.params.passport) || "0",
 );
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 const rawType =
-  (Array.isArray(route.params.type) ? route.params.type[0] : route.params.type) ||
-  "arrest";
+  (Array.isArray(route.params.type)
+    ? route.params.type[0]
+    : route.params.type) || "arrest";
 const type =
-  "arrest" === rawType || "fine" === rawType || "warning" === rawType ? rawType : "";
+  "arrest" === rawType || "fine" === rawType || "warning" === rawType
+    ? rawType
+    : "";
 
 const typeLabel = (value) => {
   switch (value) {

@@ -37,7 +37,8 @@ const filtered = computed(() =>
       officer.Units.find((u) => u.Id === selectedUnit.value?.Value);
     const matchesHierarchy =
       !filterHierarchy.value ||
-      settings.groupData?.Hierarchy?.[officer.Patent - 1] === filterHierarchy.value;
+      settings.groupData?.Hierarchy?.[officer.Patent - 1] ===
+        filterHierarchy.value;
     return matchesSearch && matchesUnit && matchesHierarchy;
   }),
 );
@@ -81,16 +82,24 @@ onMounted(() => {
           />
         </div>
         <div class="flex items-center gap-2">
-          <p class="text-white/50 text-sm whitespace-nowrap">Filtrar unidades:</p>
+          <p class="text-white/50 text-sm whitespace-nowrap"
+            >Filtrar unidades:</p
+          >
           <Dropdown>
             <template #trigger="{ isOpen }">
               <Container
                 :class="[
                   'w-52 flex items-center transition py-2 px-4',
-                  isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                  isOpen
+                    ? theme.grayscale
+                      ? '!ring-white'
+                      : '!ring-main'
+                    : '',
                 ]"
               >
-                <p class="flex-1 truncate">{{ selectedUnit?.Label || "Todas" }}</p>
+                <p class="flex-1 truncate">{{
+                  selectedUnit?.Label || "Todas"
+                }}</p>
                 <ChevronDown class="text-white/50 size-4 min-w-4" />
               </Container>
             </template>
@@ -145,13 +154,19 @@ onMounted(() => {
           </Dropdown>
         </div>
         <div class="flex items-center gap-2">
-          <p class="text-white/50 text-sm whitespace-nowrap">Filtrar patentes:</p>
+          <p class="text-white/50 text-sm whitespace-nowrap"
+            >Filtrar patentes:</p
+          >
           <Dropdown>
             <template #trigger="{ isOpen }">
               <Container
                 :class="[
                   'w-52 flex items-center transition py-2 px-4',
-                  isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                  isOpen
+                    ? theme.grayscale
+                      ? '!ring-white'
+                      : '!ring-main'
+                    : '',
                 ]"
               >
                 <p class="flex-1 truncate">{{ filterHierarchy || "Todos" }}</p>
@@ -183,7 +198,8 @@ onMounted(() => {
                   Todos
                 </button>
                 <button
-                  v-for="(hierarchy, index) in settings.groupData?.Hierarchy ?? []"
+                  v-for="(hierarchy, index) in settings.groupData?.Hierarchy ??
+                  []"
                   :key="`hierarchy-${index}`"
                   :class="[
                     'relative z-10 w-full text-left rounded py-1.5 px-3 cursor-pointer ring-1 truncate transition',

@@ -38,7 +38,8 @@ const infractionsOptions = computed(() =>
 const totalArrest = computed(() =>
   Math.floor(
     infractions.value.reduce(
-      (acc, id) => acc + (penalCode.value.find((i) => i.Id === id)?.["Arrest"] || 0),
+      (acc, id) =>
+        acc + (penalCode.value.find((i) => i.Id === id)?.["Arrest"] || 0),
       0,
     ) *
       (1 - reductionArrest.value / 100),
@@ -48,7 +49,8 @@ const totalArrest = computed(() =>
 const totalFine = computed(() =>
   Math.floor(
     infractions.value.reduce(
-      (acc, id) => acc + (penalCode.value.find((i) => i.Id === id)?.["Fine"] || 0),
+      (acc, id) =>
+        acc + (penalCode.value.find((i) => i.Id === id)?.["Fine"] || 0),
       0,
     ) *
       (1 - reductionFine.value / 100),

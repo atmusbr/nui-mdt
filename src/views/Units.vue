@@ -20,7 +20,9 @@ const loading = ref(true);
 const deleting = ref(false);
 const list = ref([]);
 const selectedId = ref(null);
-const selected = computed(() => list.value.find((e) => e.Id === selectedId.value));
+const selected = computed(() =>
+  list.value.find((e) => e.Id === selectedId.value),
+);
 
 const deleteShow = ref(false);
 const openDelete = (show, id) => {
@@ -66,12 +68,17 @@ onMounted(() => {
       </template>
     </PageTitle>
     <Loading v-if="loading" text="Buscando unidades policiais no sistema..." />
-    <Empty v-else-if="list.length <= 0" text="Nenhuma unidade policial cadastrada." />
+    <Empty
+      v-else-if="list.length <= 0"
+      text="Nenhuma unidade policial cadastrada."
+    />
     <div v-else class="flex-1 flex flex-col overflow-hidden">
       <div class="flex items-center w-full text-white/50">
         <div class="p-3 text-center w-[7.5%] min-w-[7.5%]">#</div>
         <div class="p-3 text-left flex-1">Nome</div>
-        <div class="p-3 text-center w-[20%] min-w-[20%]">Oficiais nessa unidade</div>
+        <div class="p-3 text-center w-[20%] min-w-[20%]"
+          >Oficiais nessa unidade</div
+        >
         <div class="p-3 text-center w-[15%] min-w-[15%]">Ações</div>
       </div>
       <div
@@ -140,11 +147,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleting"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir a unidade policial
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Name }}</strong
           >?
         </p>

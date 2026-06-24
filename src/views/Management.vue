@@ -57,7 +57,8 @@ const filtered = computed(() =>
       officer.Units.find((u) => u.Id === selectedUnit.value?.Value);
     const matchesHierarchy =
       !filterHierarchy.value ||
-      settings.groupData?.Hierarchy?.[officer.Patent - 1] === filterHierarchy.value;
+      settings.groupData?.Hierarchy?.[officer.Patent - 1] ===
+        filterHierarchy.value;
     return matchesSearch && matchesUnit && matchesHierarchy;
   }),
 );
@@ -92,9 +93,9 @@ const openInvite = (show) => {
 const invite = () => {
   if (!inviting.value && invitePassport.value) {
     inviting.value = true;
-    fetchNui("CreateOfficer", { Passport: parseInt(invitePassport.value) }).finally(
-      () => openInvite(false),
-    );
+    fetchNui("CreateOfficer", {
+      Passport: parseInt(invitePassport.value),
+    }).finally(() => openInvite(false));
   }
 };
 
@@ -137,7 +138,8 @@ const changeHierarchy = (passport, mode) => {
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.Management.View) return router.push({ name: "Home" });
+  if (!settings.permissions.Management.View)
+    return router.push({ name: "Home" });
   Promise.all([
     fetchNui("Officers", { Management: true }).then((res) => {
       if (res) officers.value = res;
@@ -189,16 +191,24 @@ onMounted(() => {
           />
         </div>
         <div class="flex items-center gap-2">
-          <p class="text-white/50 text-sm whitespace-nowrap">Filtrar unidades:</p>
+          <p class="text-white/50 text-sm whitespace-nowrap"
+            >Filtrar unidades:</p
+          >
           <Dropdown>
             <template #trigger="{ isOpen }">
               <Container
                 :class="[
                   'w-52 flex items-center transition py-2 px-4',
-                  isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                  isOpen
+                    ? theme.grayscale
+                      ? '!ring-white'
+                      : '!ring-main'
+                    : '',
                 ]"
               >
-                <p class="flex-1 truncate">{{ selectedUnit?.Label || "Todas" }}</p>
+                <p class="flex-1 truncate">{{
+                  selectedUnit?.Label || "Todas"
+                }}</p>
                 <ChevronDown class="text-white/50 size-4 min-w-4" />
               </Container>
             </template>
@@ -253,13 +263,19 @@ onMounted(() => {
           </Dropdown>
         </div>
         <div class="flex items-center gap-2">
-          <p class="text-white/50 text-sm whitespace-nowrap">Filtrar patentes:</p>
+          <p class="text-white/50 text-sm whitespace-nowrap"
+            >Filtrar patentes:</p
+          >
           <Dropdown>
             <template #trigger="{ isOpen }">
               <Container
                 :class="[
                   'w-52 flex items-center transition py-2 px-4',
-                  isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
+                  isOpen
+                    ? theme.grayscale
+                      ? '!ring-white'
+                      : '!ring-main'
+                    : '',
                 ]"
               >
                 <p class="flex-1 truncate">{{ filterHierarchy || "Todos" }}</p>
@@ -291,7 +307,8 @@ onMounted(() => {
                   Todos
                 </button>
                 <button
-                  v-for="(hierarchy, index) in settings.groupData?.Hierarchy ?? []"
+                  v-for="(hierarchy, index) in settings.groupData?.Hierarchy ??
+                  []"
                   :key="`hierarchy-${index}`"
                   :class="[
                     'relative z-10 w-full text-left rounded py-1.5 px-3 cursor-pointer ring-1 truncate transition',
@@ -345,7 +362,9 @@ onMounted(() => {
           <div class="p-3 text-center w-[23%] min-w-[23%] truncate">
             {{ settings.groupData?.Hierarchy?.[officer.Patent - 1] }}
           </div>
-          <div class="p-3 text-center w-[20%] min-w-[20%] truncate text-white/75">
+          <div
+            class="p-3 text-center w-[20%] min-w-[20%] truncate text-white/75"
+          >
             {{ officer.Status }}
           </div>
           <div
@@ -422,11 +441,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="dismissing"
     >
-      <div v-if="selectedOfficer" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selectedOfficer"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja demitir
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selectedOfficer.Name }}</strong
           >?
         </p>

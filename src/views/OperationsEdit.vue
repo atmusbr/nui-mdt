@@ -18,7 +18,8 @@ const location = ref(null);
 const customLocation = ref("");
 const radio = ref("");
 const id =
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0";
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+  "0";
 
 const submit = () => {
   if (loading.value) return;
@@ -36,7 +37,8 @@ const submit = () => {
   loading.value = true;
   fetchNui("UpdateOperation", {
     Id: id,
-    Location: location.value === "custom" ? customLocation.value : location.value,
+    Location:
+      location.value === "custom" ? customLocation.value : location.value,
     Radio: parseInt(radio.value),
   })
     .then((res) => {

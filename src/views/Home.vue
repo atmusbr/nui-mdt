@@ -44,7 +44,10 @@ const save = () => {
     ])
   )
     return;
-  if (title.value === currentTitle.value && description.value === currentDescription.value)
+  if (
+    title.value === currentTitle.value &&
+    description.value === currentDescription.value
+  )
     return open(false);
   loading.value = true;
   fetchNui("UpdateBoard", {

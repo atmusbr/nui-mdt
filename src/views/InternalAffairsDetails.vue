@@ -60,7 +60,11 @@ onMounted(() => {
       class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide"
     >
       <div class="w-full grid grid-cols-2 gap-6">
-        <InputText label="Oficial" :value="affair.Creator.Name || ''" truncate />
+        <InputText
+          label="Oficial"
+          :value="affair.Creator.Name || ''"
+          truncate
+        />
         <InputText
           label="Data"
           :value="affair.Date ? formatDate(affair.Date) : ''"
@@ -69,7 +73,10 @@ onMounted(() => {
       </div>
       <InputText label="Título" :value="affair.Title || ''" />
       <InputText label="Requerente" :value="affair.Applicant.Name || ''" />
-      <InputText label="Oficial denunciado" :value="affair.Accused.Name || ''" />
+      <InputText
+        label="Oficial denunciado"
+        :value="affair.Accused.Name || ''"
+      />
       <InputText label="Descrição" :value="affair.Description || ''" />
     </div>
   </div>

@@ -69,7 +69,10 @@ const deposit = () => {
       if (res) {
         historical.value.push({
           Type: "Deposit",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           Value: parseInt(depositValue.value),
           Date: Math.floor(Date.now() / 1e3),
         });
@@ -95,14 +98,21 @@ const withdraw = () => {
   if (withdrawLoading.value) return;
   if (validateFields([{ label: "Valor", value: withdrawValue.value }])) return;
   if (parseInt(withdrawValue.value) > balance.value)
-    return notify({ type: "vermelho", title: "Erro", text: "Saldo insuficiente." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Saldo insuficiente.",
+    });
   withdrawLoading.value = true;
   fetchNui("WithdrawBank", { Value: parseInt(withdrawValue.value) })
     .then((res) => {
       if (res) {
         historical.value.push({
           Type: "Withdraw",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           Value: parseInt(withdrawValue.value),
           Date: Math.floor(Date.now() / 1e3),
         });
@@ -136,7 +146,11 @@ const transfer = () => {
   )
     return;
   if (parseInt(transferValue.value) > balance.value)
-    return notify({ type: "vermelho", title: "Erro", text: "Saldo insuficiente." });
+    return notify({
+      type: "vermelho",
+      title: "Erro",
+      text: "Saldo insuficiente.",
+    });
   transferLoading.value = true;
   fetchNui("TransferBank", {
     Passport: parseInt(transferPassport.value),
@@ -146,7 +160,10 @@ const transfer = () => {
       if (res) {
         historical.value.push({
           Type: "Transfer",
-          Player: { Passport: settings.player.Passport, Name: settings.player.Name },
+          Player: {
+            Passport: settings.player.Passport,
+            Name: settings.player.Name,
+          },
           To: res,
           Value: parseInt(transferValue.value),
           Date: Math.floor(Date.now() / 1e3),
@@ -187,9 +204,21 @@ onMounted(() => {
           </h2>
         </div>
         <div class="flex items-center gap-2">
-          <ButtonNew text="Depósito" :icon="Deposit" @click="openDeposit(true)" />
-          <ButtonNew text="Saque" :icon="Withdraw" @click="openWithdraw(true)" />
-          <ButtonNew text="Transferência" :icon="Transfer" @click="openTransfer(true)" />
+          <ButtonNew
+            text="Depósito"
+            :icon="Deposit"
+            @click="openDeposit(true)"
+          />
+          <ButtonNew
+            text="Saque"
+            :icon="Withdraw"
+            @click="openWithdraw(true)"
+          />
+          <ButtonNew
+            text="Transferência"
+            :icon="Transfer"
+            @click="openTransfer(true)"
+          />
         </div>
       </Container>
       <Container class="flex-1 py-4 px-6 flex flex-col gap-2 overflow-hidden">
@@ -201,7 +230,9 @@ onMounted(() => {
         />
         <div v-else class="flex-1 space-y-2 overflow-y-auto scrollbar-hide">
           <div
-            v-for="(item, index) in [...historical].sort((a, b) => b.Date - a.Date)"
+            v-for="(item, index) in [...historical].sort(
+              (a, b) => b.Date - a.Date,
+            )"
             :key="index"
             class="flex items-center justify-between gap-2 border-b border-b-white/15 border-dashed pb-2 last:pb-0 last:border-b-0"
           >
@@ -223,7 +254,9 @@ onMounted(() => {
                     class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mr-1"
                     >#{{ item.Player.Passport }}</span
                   >{{ item.Player.Name }}
-                  <span class="text-white/50">{{ meta(item.Type, "text") }}</span>
+                  <span class="text-white/50">{{
+                    meta(item.Type, "text")
+                  }}</span>
                   <span v-if="'Transfer' === item.Type">
                     <span
                       class="bg-white/[0.025] ring-1 ring-white/5 rounded px-1 text-white/50 text-xs mx-1"

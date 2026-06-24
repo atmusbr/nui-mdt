@@ -112,11 +112,7 @@ onMounted(() => {
             <Container
               :class="[
                 'w-full flex items-center transition py-2 px-4',
-                isOpen
-                  ? theme.grayscale
-                    ? '!ring-white'
-                    : '!ring-main'
-                  : '',
+                isOpen ? (theme.grayscale ? '!ring-white' : '!ring-main') : '',
               ]"
             >
               <p class="flex-1 truncate">{{ filterGroup || "Todas" }}</p>
@@ -262,7 +258,10 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja encerrar a ação realizada em
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{
               typeof selectedOperation.Location === "number"
                 ? settings.operationsLocations[

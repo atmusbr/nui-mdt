@@ -223,7 +223,12 @@ const saveEdit = async () => {
         if (!res || "number" != typeof res) return;
         const last = sections.value[sections.value.length - 1];
         const order = 0 !== sections.value.length && last ? last.Order + 1 : 1;
-        sections.value.push({ Id: res, ...data, Infractions: [], Order: order });
+        sections.value.push({
+          Id: res,
+          ...data,
+          Infractions: [],
+          Order: order,
+        });
       });
     }
   }
@@ -243,7 +248,9 @@ const openDelete = (show, kind, id, section) => {
   if (show) {
     deleteLoading.value = false;
     "Article" === kind
-      ? ((target.value = kind), (targetId.value = id || 0), (sectionId.value = section || 0))
+      ? ((target.value = kind),
+        (targetId.value = id || 0),
+        (sectionId.value = section || 0))
       : ((target.value = kind || null), (targetId.value = id || 0));
   }
   deleteShow.value = show;
@@ -260,7 +267,9 @@ const destroy = () => {
           if (si > -1) {
             const section = sections.value[si];
             if (!section) return;
-            const ii = section.Infractions.findIndex((i) => i.Id === targetId.value);
+            const ii = section.Infractions.findIndex(
+              (i) => i.Id === targetId.value,
+            );
             if (ii > -1) {
               const infraction = section.Infractions[ii];
               if (!infraction) return;
@@ -288,7 +297,10 @@ const destroy = () => {
 const swapOrder = (list, index, direction) => {
   const target = "Up" === direction ? index - 1 : index + 1;
   if (target < 0 || target >= list.length) return;
-  [list[index].Order, list[target].Order] = [list[target].Order, list[index].Order];
+  [list[index].Order, list[target].Order] = [
+    list[target].Order,
+    list[index].Order,
+  ];
 };
 
 const order = (direction, mode, id, section) => {
@@ -318,14 +330,16 @@ const order = (direction, mode, id, section) => {
       } else {
         if ("Section" === mode) {
           const i = sections.value.findIndex((s) => s.Id === id);
-          if (i < sections.value.length - 1) swapOrder(sections.value, i, direction);
+          if (i < sections.value.length - 1)
+            swapOrder(sections.value, i, direction);
         } else {
           const si = sections.value.findIndex((s) => s.Id === section);
           if (si > -1) {
             const sec = sections.value[si];
             if (!sec) return;
             const ii = sec.Infractions.findIndex((inf) => inf.Id === id);
-            if (ii < sec.Infractions.length - 1) swapOrder(sec.Infractions, ii, direction);
+            if (ii < sec.Infractions.length - 1)
+              swapOrder(sec.Infractions, ii, direction);
           }
         }
       }
@@ -364,7 +378,9 @@ onMounted(() => {
             <div
               :class="[
                 'flex-1',
-                settings.permissions.EditPenalCode ? 'text-left' : 'text-center',
+                settings.permissions.EditPenalCode
+                  ? 'text-left'
+                  : 'text-center',
               ]"
             >
               <h1 class="text-xl font-extrabold">{{ section.Title }}</h1>
@@ -424,7 +440,9 @@ onMounted(() => {
               <div class="p-3 text-center w-[17%] min-w-[17%] truncate">
                 {{ infraction.Article }}
               </div>
-              <div class="p-3 text-center flex-1">{{ infraction.Contravention }}</div>
+              <div class="p-3 text-center flex-1">{{
+                infraction.Contravention
+              }}</div>
               <div class="p-3 text-center w-[14%] min-w-[14%] truncate">
                 {{
                   infraction.Fine && infraction.Fine > 0
@@ -470,12 +488,16 @@ onMounted(() => {
                 <ActionButton
                   type="edit"
                   tooltip="Editar artigo"
-                  @click="openEdit(true, 'Edit', 'Article', infraction.Id, section.Id)"
+                  @click="
+                    openEdit(true, 'Edit', 'Article', infraction.Id, section.Id)
+                  "
                 />
                 <ActionButton
                   type="destroy"
                   tooltip="Excluir artigo"
-                  @click="openDelete(true, 'Article', infraction.Id, section.Id)"
+                  @click="
+                    openDelete(true, 'Article', infraction.Id, section.Id)
+                  "
                 />
               </div>
             </div>
@@ -486,7 +508,9 @@ onMounted(() => {
             <h1
               :class="[
                 'text-xl font-extrabold',
-                settings.permissions.EditPenalCode ? 'text-left' : 'text-center',
+                settings.permissions.EditPenalCode
+                  ? 'text-left'
+                  : 'text-center',
               ]"
             >
               {{ section.Title }}
@@ -524,7 +548,9 @@ onMounted(() => {
           <div v-html="section.Description" class="description"></div>
         </template>
         <div
-          v-if="settings.permissions.EditPenalCode && 'Articles' === section.Type"
+          v-if="
+            settings.permissions.EditPenalCode && 'Articles' === section.Type
+          "
           class="flex items-center justify-center mt-6"
         >
           <button
@@ -692,12 +718,18 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleteLoading"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir
           {{ "Article" === target ? "o artigo" : "a seção" }}
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{
               "Article" === target
                 ? `${selected.Article} - ${selected.Contravention}`

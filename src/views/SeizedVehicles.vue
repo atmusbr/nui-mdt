@@ -17,7 +17,8 @@ const vehicles = ref([]);
 
 onMounted(() => {
   loading.value = true;
-  if (!settings.permissions.SeizedVehicles) return router.push({ name: "Home" });
+  if (!settings.permissions.SeizedVehicles)
+    return router.push({ name: "Home" });
   fetchNui("SeizedVehicles")
     .then((res) => {
       if (res) vehicles.value = res;
@@ -60,9 +61,7 @@ onMounted(() => {
         <div class="flex-1 overflow-hidden space-y-1">
           <p class="font-semibold text-xl truncate">{{ vehicle.Vehicle }}</p>
           <div v-html="vehicle.Description"></div>
-          <p>
-            <span class="text-white/50">Placa:</span> {{ vehicle.Plate }}
-          </p>
+          <p> <span class="text-white/50">Placa:</span> {{ vehicle.Plate }} </p>
           <p>
             <span class="text-white/50">Proprietário:</span> {{ vehicle.Name }}
           </p>
@@ -76,7 +75,9 @@ onMounted(() => {
               {{ vehicle.Officer.Name }}
             </p>
             <p class="text-white/50">
-              {{ vehicle.Date ? formatDate(vehicle.Date) : vehicle.Date || "-" }}
+              {{
+                vehicle.Date ? formatDate(vehicle.Date) : vehicle.Date || "-"
+              }}
             </p>
           </div>
         </div>

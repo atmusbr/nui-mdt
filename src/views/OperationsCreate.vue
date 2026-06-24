@@ -32,7 +32,8 @@ const submit = () => {
     return;
   loading.value = true;
   fetchNui("CreateOperation", {
-    Location: location.value === "custom" ? customLocation.value : location.value,
+    Location:
+      location.value === "custom" ? customLocation.value : location.value,
     Radio: parseInt(radio.value),
   })
     .then((res) => {

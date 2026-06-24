@@ -43,7 +43,8 @@ const create = () => {
 
 onMounted(() => {
   loading.value = false;
-  if (!settings.permissions.SeizedVehicles) return router.push({ name: "Home" });
+  if (!settings.permissions.SeizedVehicles)
+    return router.push({ name: "Home" });
   interval = setInterval(() => {
     date.value = formatDate(new Date());
   }, 1000);
@@ -71,10 +72,7 @@ onUnmounted(() => {
       <InputText label="Veículo" :value="settings.seizedVehicle.vehicle" />
       <InputText label="Placa" :value="settings.seizedVehicle.plate" />
       <InputText label="Proprietário" :value="settings.seizedVehicle.name" />
-      <InputText
-        label="Localização"
-        :value="settings.seizedVehicle.location"
-      />
+      <InputText label="Localização" :value="settings.seizedVehicle.location" />
       <Textarea
         label="Descrição"
         placeholder="Insira a descrição do ocorrido"

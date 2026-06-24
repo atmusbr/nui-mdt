@@ -35,7 +35,8 @@ const infractionsOptions = computed(() =>
 const totalFine = computed(() =>
   Math.floor(
     infractions.value.reduce(
-      (acc, id) => acc + (penalCode.value.find((i) => i.Id === id)?.["Fine"] || 0),
+      (acc, id) =>
+        acc + (penalCode.value.find((i) => i.Id === id)?.["Fine"] || 0),
       0,
     ) *
       (1 - reductionFine.value / 100),

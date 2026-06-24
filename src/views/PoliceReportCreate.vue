@@ -105,10 +105,6 @@ onUnmounted(() => {
         :disabled="loading"
       />
     </div>
-    <Button
-      label="Registrar boletim"
-      @click="submit"
-      :disabled="loading"
-    />
+    <Button label="Registrar boletim" @click="submit" :disabled="loading" />
   </div>
 </template>

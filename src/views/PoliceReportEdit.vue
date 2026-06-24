@@ -27,7 +27,8 @@ const description = ref("");
 const applicantOptions = ref(undefined);
 const suspectsOptions = ref([]);
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 const submit = () => {

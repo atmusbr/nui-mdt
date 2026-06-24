@@ -245,7 +245,10 @@ onMounted(() => {
         <p class="text-white/50">
           Você tem certeza que deseja excluir a patrulha
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >#{{ selectedId }}</strong
           >?
         </p>

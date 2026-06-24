@@ -103,11 +103,7 @@ onUnmounted(() => {
         v-model="description"
         :disabled="loading"
       />
-      <Button
-        label="Registrar denúncia"
-        @click="submit"
-        :disabled="loading"
-      />
+      <Button label="Registrar denúncia" @click="submit" :disabled="loading" />
     </div>
   </div>
 </template>

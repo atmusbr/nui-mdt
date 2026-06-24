@@ -21,7 +21,8 @@ const officers = ref([]);
 const officersInitial = ref([]);
 const unitInitial = ref(undefined);
 const id =
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0";
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+  "0";
 
 const submit = () => {
   if (

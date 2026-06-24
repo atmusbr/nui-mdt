@@ -31,7 +31,8 @@ const operation = ref({
   Escalates: [],
 });
 const id =
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0";
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+  "0";
 
 const canApply = computed(
   () =>
@@ -158,7 +159,10 @@ onUnmounted(() => {
       description="Consulte informações completas da operação, como local, rádio, participantes, responsável e envolvidos."
       back="Operations"
     />
-    <Loading v-if="loading" text="Buscando do dados da operação no sistema..." />
+    <Loading
+      v-if="loading"
+      text="Buscando do dados da operação no sistema..."
+    />
     <template v-else-if="operation.Location">
       <Container class="flex items-center gap-4 p-6">
         <div class="w-36 aspect-[4/3] rounded overflow-hidden">
@@ -223,7 +227,9 @@ onUnmounted(() => {
               class="flex items-center gap-4 justify-between py-2 border-b border-white/10 border-dashed last:border-none last:pb-0"
               :key="`candidate-${candidate.Passport}`"
             >
-              <p class="truncate">#{{ candidate.Passport }} - {{ candidate.Name }}</p>
+              <p class="truncate"
+                >#{{ candidate.Passport }} - {{ candidate.Name }}</p
+              >
               <button
                 v-if="operation.Creator.Passport === settings.player.Passport"
                 v-tooltip="'Adicionar aos escalados'"
@@ -258,7 +264,9 @@ onUnmounted(() => {
               >
                 <ChevronDoubleLeft class="size-4 min-w-4" />
               </button>
-              <p class="truncate">#{{ escalate.Passport }} - {{ escalate.Name }}</p>
+              <p class="truncate"
+                >#{{ escalate.Passport }} - {{ escalate.Name }}</p
+              >
             </div>
           </div>
         </Container>

@@ -73,7 +73,9 @@ onMounted(() => {
       <div class="flex items-center w-full text-white/50">
         <div class="p-3 text-center w-[7.5%] min-w-[7.5%]">#</div>
         <div class="p-3 text-left flex-1">Nome</div>
-        <div class="p-3 text-center w-[20%] min-w-[20%]">Oficiais com a medalha</div>
+        <div class="p-3 text-center w-[20%] min-w-[20%]"
+          >Oficiais com a medalha</div
+        >
         <div class="p-3 text-center w-[15%] min-w-[15%]">Ações</div>
       </div>
       <div
@@ -134,9 +136,7 @@ onMounted(() => {
       </div>
     </div>
     <Dialog
-      :show="
-        !!(deleteShow && selected && settings.permissions.Medals.Delete)
-      "
+      :show="!!(deleteShow && selected && settings.permissions.Medals.Delete)"
       @close="openDelete(false)"
       @confirm="destroy"
       title="Excluir medalha"
@@ -144,11 +144,17 @@ onMounted(() => {
       confirm-text="Sim"
       :loading="deleting"
     >
-      <div v-if="selected" class="w-full flex flex-col items-center text-center">
+      <div
+        v-if="selected"
+        class="w-full flex flex-col items-center text-center"
+      >
         <p class="text-white/50">
           Você tem certeza que deseja excluir a medalha
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >{{ selected.Name }}</strong
           >?
         </p>

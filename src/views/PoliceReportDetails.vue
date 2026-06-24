@@ -23,7 +23,8 @@ const report = ref({
   Creator: { Passport: 0, Name: "" },
 });
 const id = parseInt(
-  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) || "0",
+  (Array.isArray(route.params.id) ? route.params.id[0] : route.params.id) ||
+    "0",
 );
 
 onMounted(() => {
@@ -59,7 +60,11 @@ onMounted(() => {
       class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide"
     >
       <div class="w-full grid grid-cols-2 gap-6">
-        <InputText label="Oficial" :value="report.Creator.Name || ''" truncate />
+        <InputText
+          label="Oficial"
+          :value="report.Creator.Name || ''"
+          truncate
+        />
         <InputText
           label="Data"
           :value="report.Date ? formatDate(report.Date) : ''"

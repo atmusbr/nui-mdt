@@ -154,7 +154,10 @@ onMounted(() => {
       :show="archiveShow"
       @close="openArchive(false)"
       @confirm="archive"
-      :title="(selected && selected.Archive ? 'Desarquivar' : 'Arquivar') + ' denúncia'"
+      :title="
+        (selected && selected.Archive ? 'Desarquivar' : 'Arquivar') +
+        ' denúncia'
+      "
       :icon="Archive"
       confirm-text="Sim"
       :loading="archiving"
@@ -165,7 +168,10 @@ onMounted(() => {
           {{ selected && selected.Archive ? "desarquivar" : "arquivar" }} a
           denúncia
           <strong
-            :class="['font-extrabold', theme.grayscale ? 'text-white' : 'text-main']"
+            :class="[
+              'font-extrabold',
+              theme.grayscale ? 'text-white' : 'text-main',
+            ]"
             >#{{ selectedId }}</strong
           >?
         </p>
