@@ -14,6 +14,8 @@ if (import.meta.env.DEV && isBrowser()) {
   const BACKGROUND_URL = "https://atmusbr.github.io/background-blur.jpg";
   const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
 
+  const now = () => Math.floor(Date.now() / 1000);
+
   // 1) Stub do resource name usado por fetchNui e registerTheme.
   if (typeof window.GetParentResourceName !== "function") {
     window.GetParentResourceName = () => "mdt";
@@ -92,6 +94,8 @@ if (import.meta.env.DEV && isBrowser()) {
       Dismiss: true,
       RemoveService: true,
     },
+    Presets: { View: true, Create: true, Delete: true },
+    Webhooks: { View: true, Edit: true },
   };
 
   // Patent = posição 1-based na Hierarchy do grupo (a view mostra Hierarchy[Patent-1]).
@@ -600,6 +604,76 @@ if (import.meta.env.DEV && isBrowser()) {
             );
         return list.map((o) => ({ Passport: o.Passport, Name: o.Name }));
       },
+
+
+      // ---- Uniformes ----
+      Presets: () => ({
+        Clothing: {
+          tshirt: { item: 12, texture: 0 },
+          torso: { item: 34, texture: 2 },
+          pants: { item: 24, texture: 1 },
+          shoes: { item: 10, texture: 0 },
+          vest: { item: 8, texture: 0 },
+        },
+        List: [
+          {
+            Id: 1,
+            Name: "Patrulha Padrão",
+            Data: {
+              tshirt: { item: 12, texture: 0 },
+              pants: { item: 24, texture: 1 },
+              shoes: { item: 10, texture: 0 },
+            },
+          },
+          {
+            Id: 2,
+            Name: "Operações Táticas",
+            Data: {
+              torso: { item: 34, texture: 2 },
+              vest: { item: 8, texture: 0 },
+              pants: { item: 24, texture: 3 },
+            },
+          },
+        ],
+      }),
+      CreatePreset: (b) => (console.log("[mock] CreatePreset", b), ++presetId),
+      DestroyPreset: (b) => (console.log("[mock] DestroyPreset", b), true),
+      ApplyPreset: (b) => (console.log("[mock] ApplyPreset", b), true),
+
+      Webhooks: () => ({
+        Chests: [
+          { Id: 1, Label: "Baú Principal", Value: "" },
+          { Id: 2, Label: "Baú de Armas", Value: "" },
+        ],
+        Logs: [
+          {
+            Id: 1,
+            Type: "Store",
+            Player: { Passport: 1042, Name: "Ana Souza" },
+            Amount: 10,
+            Item: "Bandagem",
+            Date: now() - 1800,
+          },
+          {
+            Id: 2,
+            Type: "Take",
+            Player: { Passport: 1077, Name: "Carlos Lima" },
+            Amount: 3,
+            Item: "Rádio",
+            Date: now() - 5400,
+          },
+          {
+            Id: 3,
+            Type: "Store",
+            Player: { Passport: 1103, Name: "Bruna Castro" },
+            Amount: 25,
+            Item: "Água",
+            Date: now() - 9000,
+          },
+        ],
+      }),
+      LoadWebhooks: (b) => (console.log("[mock] LoadWebhooks", b), []),
+      UpdateWebhooks: (b) => (console.log("[mock] UpdateWebhooks", b), ok()),
     },
   };
 

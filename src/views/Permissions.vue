@@ -26,6 +26,8 @@ import Medals from "@icons/Medals.vue";
 import Units from "@icons/Units.vue";
 import Bank from "@icons/Bank.vue";
 import Management from "@icons/Management.vue";
+import Uniform from "@icons/Uniform.vue";
+import Chest from "@icons/Chest.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -381,6 +383,29 @@ const categories = ref([
         enabled: false,
       },
     ],
+  },{
+    label: "Uniformes",
+    icon: markRaw(Uniform),
+    items: [
+      {
+        name: "Presets.View",
+        label: "Ver uniformes",
+        description: "Permite ver a lista de uniformes",
+        enabled: false,
+      },
+      {
+        name: "Presets.Create",
+        label: "Adicionar uniformes",
+        description: "Permite adicionar novos uniformes",
+        enabled: false,
+      },
+      {
+        name: "Presets.Delete",
+        label: "Excluir uniformes",
+        description: "Permite excluir uniformes",
+        enabled: false,
+      },
+    ],
   },
   {
     label: "Gerenciamento",
@@ -417,7 +442,24 @@ const categories = ref([
         enabled: false,
       },
     ],
-  },
+  },{
+    label: "Registros do Baú",
+    icon: markRaw(Chest),
+    items: [
+      {
+        name: "Webhooks.View",
+        label: "Ver registros",
+        description: "Permite ver os registros do baú",
+        enabled: false,
+      },
+      {
+        name: "Webhooks.Edit",
+        label: "Editar webhooks",
+        description: "Permite editar os links dos registros",
+        enabled: false,
+      },
+    ],
+  }
 ]);
 
 watch(selectedRole, (role) => {

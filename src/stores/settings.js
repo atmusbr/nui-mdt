@@ -83,6 +83,8 @@ export const useSettingsStore = defineStore("settings", () => {
       Dismiss: false,
       RemoveService: false,
     },
+    Presets: { View: false, Create: false, Delete: false },
+    Webhooks: { View: false, Edit: false },
   });
   const player = ref({ Name: "", Level: 0, Avatar: "", Passport: 0 });
   const services = ref([]);

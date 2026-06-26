@@ -31,6 +31,8 @@ import Bank from "@icons/Bank.vue";
 import Management from "@icons/Management.vue";
 import Permissions from "@icons/Permissions.vue";
 import Logout from "@icons/Logout.vue";
+import Uniform from "@icons/Uniform.vue";
+import Chest from "@icons/Chest.vue";
 
 const router = useRouter();
 const settings = useSettingsStore();
@@ -269,7 +271,12 @@ onMounted(() => {
                   title="Unidades"
                   name="Units"
                 />
-                <MenuLink :icon="Officers" title="Oficiais" name="Officers" />
+                <MenuLink :icon="Officers" title="Oficiais" name="Officers" /><MenuLink
+                  v-if="settings.permissions.Presets.View"
+                  :icon="Uniform"
+                  title="Uniformes"
+                  name="Presets"
+                />
                 <MenuLink :icon="Ranking" title="Ranking" name="Ranking" />
                 <MenuLink
                   v-if="settings.permissions.Bank.View"
@@ -282,6 +289,12 @@ onMounted(() => {
                   :icon="Management"
                   title="Gerenciamento"
                   name="Management"
+                />
+                <MenuLink
+                  v-if="settings.permissions.Webhooks.View"
+                  :icon="Chest"
+                  title="Registros do Baú"
+                  name="Webhooks"
                 />
                 <MenuLink
                   v-if="settings.player.Level === 1"

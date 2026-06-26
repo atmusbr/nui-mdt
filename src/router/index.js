@@ -43,6 +43,8 @@ import Ranking from "@views/Ranking.vue";
 import Bank from "@views/Bank.vue";
 import Management from "@views/Management.vue";
 import Permissions from "@views/Permissions.vue";
+import Presets from "@/views/Presets.vue";
+import Webhooks from "@/views/Webhooks.vue";
 
 const routes = [
   { path: "/", name: "Home", component: Home },
@@ -144,6 +146,8 @@ const routes = [
   { path: "/Bank", name: "Bank", component: Bank },
   { path: "/Management", name: "Management", component: Management },
   { path: "/Permissions", name: "Permissions", component: Permissions },
+  { path: "/Presets", name: "Presets", component: Presets },
+  { path: "/Webhooks", name: "Webhooks", component: Webhooks },
 ];
 
 const router = createRouter({
