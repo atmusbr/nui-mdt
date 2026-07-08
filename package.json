@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@tiptap/extensions": "^3.0.7",
+    "@tiptap/pm": "^3.27.3",
     "@tiptap/starter-kit": "^3.0.7",
     "@tiptap/vue-3": "^3.0.7",
     "@vueuse/core": "^11.3.0",
