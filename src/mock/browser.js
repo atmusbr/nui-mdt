@@ -539,6 +539,7 @@ if (import.meta.env.DEV && isBrowser()) {
       Management: () => OFFICERS,
       CreateOfficer: ok,
       DismissOfficer: ok,
+      RemoveService: ok,
       HierarchyOfficer: ok,
 
       Permissions: () =>
