@@ -1,6 +1,5 @@
 <script setup>
 import { ref, computed, onMounted, watch } from "vue";
-import { formatNumber } from "@utils/formatNumber";
 import { useSettingsStore } from "@stores/settings";
 import { theme } from "@stores/theme";
 import { notify } from "@stores/notifications";
@@ -19,8 +18,7 @@ import Plus from "@icons/Plus.vue";
 import Trash from "@icons/Trash.vue";
 import ArrowUp from "@icons/ArrowUp.vue";
 import ArrowDown from "@icons/ArrowDown.vue";
-
-const pluralize = (value) => (1 === value ? "serviço" : "serviços");
+import PenalCodeArticles from "@components/PenalCodeArticles.vue";
 
 const settings = useSettingsStore();
 const sections = ref([]);
@@ -43,6 +41,10 @@ const bail = ref("");
 const targetId = ref(0);
 const sectionId = ref(0);
 const target = ref(null);
+
+const orderedSections = computed(() =>
+  [...sections.value].sort((a, b) => a.Order - b.Order),
+);
 
 const selected = computed(() =>
   targetId.value && "Section" === target.value
@@ -370,7 +372,7 @@ onMounted(() => {
       class="flex-1 flex flex-col gap-6 overflow-hidden overflow-y-auto scrollbar-hide"
     >
       <div
-        v-for="section in sections.sort((a, b) => a.Order - b.Order)"
+        v-for="section in orderedSections"
         :key="section.Id"
       >
         <template v-if="'Articles' === section.Type">
@@ -395,14 +397,14 @@ onMounted(() => {
                 :icon="ArrowUp"
                 tooltip="Subir seção"
                 @click="order('Up', 'Section', section.Id)"
-                :disabled="0 === sections.indexOf(section)"
+                :disabled="0 === orderedSections.indexOf(section)"
               />
               <ActionButton
                 type="show"
                 :icon="ArrowDown"
                 tooltip="Descer seção"
                 @click="order('Down', 'Section', section.Id)"
-                :disabled="sections.indexOf(section) === sections.length - 1"
+                :disabled="orderedSections.indexOf(section) === orderedSections.length - 1"
               />
               <ActionButton
                 type="edit"
@@ -429,79 +431,12 @@ onMounted(() => {
               Ações
             </div>
           </div>
-          <div class="overflow-hidden">
-            <div
-              v-for="(infraction, index) in section.Infractions.sort(
-                (a, b) => a.Order - b.Order,
-              )"
-              :key="index"
-              class="flex items-center w-full odd:bg-white/5 odd:rounded"
-            >
-              <div class="p-3 text-center w-[17%] min-w-[17%] truncate">
-                {{ infraction.Article }}
-              </div>
-              <div class="p-3 text-center flex-1">{{
-                infraction.Contravention
-              }}</div>
-              <div class="p-3 text-center w-[14%] min-w-[14%] truncate">
-                {{
-                  infraction.Fine && infraction.Fine > 0
-                    ? `${theme.currency}${formatNumber(infraction.Fine)}`
-                    : "-"
-                }}
-              </div>
-              <div class="p-3 text-center w-[14%] min-w-[14%] truncate">
-                {{
-                  infraction.Arrest && infraction.Arrest > 0
-                    ? `${formatNumber(infraction.Arrest)} ${pluralize(infraction.Arrest)}`
-                    : "-"
-                }}
-              </div>
-              <div class="p-3 text-center w-[14%] min-w-[14%] truncate">
-                {{
-                  infraction.Bail && infraction.Bail > 0
-                    ? `${theme.currency}${formatNumber(infraction.Bail)}`
-                    : "-"
-                }}
-              </div>
-              <div
-                v-if="settings.permissions.EditPenalCode"
-                class="p-3 text-center w-[13%] min-w-[13%] flex items-center justify-center gap-1.5"
-              >
-                <ActionButton
-                  type="secondary"
-                  :icon="ArrowUp"
-                  tooltip="Subir artigo"
-                  @click="order('Up', 'Article', infraction.Id, section.Id)"
-                  :disabled="0 === section.Infractions.indexOf(infraction)"
-                />
-                <ActionButton
-                  type="show"
-                  :icon="ArrowDown"
-                  tooltip="Descer artigo"
-                  @click="order('Down', 'Article', infraction.Id, section.Id)"
-                  :disabled="
-                    section.Infractions.indexOf(infraction) ===
-                    section.Infractions.length - 1
-                  "
-                />
-                <ActionButton
-                  type="edit"
-                  tooltip="Editar artigo"
-                  @click="
-                    openEdit(true, 'Edit', 'Article', infraction.Id, section.Id)
-                  "
-                />
-                <ActionButton
-                  type="destroy"
-                  tooltip="Excluir artigo"
-                  @click="
-                    openDelete(true, 'Article', infraction.Id, section.Id)
-                  "
-                />
-              </div>
-            </div>
-          </div>
+          <PenalCodeArticles
+            :section="section"
+            @order="(direction, id) => order(direction, 'Article', id, section.Id)"
+            @edit="openEdit(true, 'Edit', 'Article', $event, section.Id)"
+            @delete="openDelete(true, 'Article', $event, section.Id)"
+          />
         </template>
         <template v-else>
           <div class="flex items-center justify-between">
@@ -524,14 +459,14 @@ onMounted(() => {
                 :icon="ArrowUp"
                 tooltip="Subir seção"
                 @click="order('Up', 'Section', section.Id)"
-                :disabled="0 === sections.indexOf(section)"
+                :disabled="0 === orderedSections.indexOf(section)"
               />
               <ActionButton
                 type="show"
                 :icon="ArrowDown"
                 tooltip="Descer seção"
                 @click="order('Down', 'Section', section.Id)"
-                :disabled="sections.indexOf(section) === sections.length - 1"
+                :disabled="orderedSections.indexOf(section) === orderedSections.length - 1"
               />
               <ActionButton
                 type="edit"
