@@ -4,6 +4,9 @@ export default {
   safelist: ["table"],
   theme: {
     extend: {
+      fontSize: {
+        "2xs": "0.625rem",
+      },
       fontFamily: {
         sans: [
           "Manrope",
@@ -46,6 +49,11 @@ export default {
         sensors2: "0 0 0.0625rem 0.0625rem rgb(255 255 255 / 0.05)",
         btn: "2.75rem 0 rgb(0 0 0 / 0.5)",
       },
+      dropShadow: {
+        light: "0.125rem 0.125rem 0.0625rem rgb(var(--from) / 0.25)",
+        menu: "0 0 0.5rem rgb(var(--main) / 0.5)",
+        white: "0 0 0.5rem rgb(255 255 255 / 0.5)",
+      },
       keyframes: {
         dash: {
           "0%": { strokeDasharray: "1, 200", strokeDashoffset: "0" },
@@ -59,11 +67,16 @@ export default {
         rotate: {
           "100%": { transform: "rotate(360deg)" },
         },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
       },
       animation: {
         dash: "dash 1.75s ease-in-out infinite",
         progress: "progress var(--timeout, 5s) linear",
         rotate: "rotate 1.5s linear infinite",
+        "fade-in": "fade-in 0.2s ease",
       },
     },
   },
