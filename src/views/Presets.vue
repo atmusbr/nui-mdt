@@ -134,14 +134,14 @@ onMounted(() => {
     </PageTitle>
     <Loading v-if="loading" text="Buscando uniformes no sistema..." />
     <Empty v-else-if="list.length <= 0" text="Nenhum uniforme cadastrado." />
-    <div v-else class="flex-1 grid grid-cols-2 gap-4 overflow-hidden">
+    <div v-else class="min-h-0 flex-1 grid grid-cols-2 gap-4 overflow-hidden">
       <div
-        class="h-full overflow-hidden overflow-y-auto scrollbar-hide space-y-4"
+        class="min-h-0 h-full overflow-hidden overflow-y-auto scrollbar-hide space-y-3 pr-1"
       >
         <Container
           v-for="preset in list"
           :class="[
-            'flex items-center gap-2 p-4 cursor-pointer transition-colors group text-white/50',
+            'flex min-h-14 items-center gap-3 p-4 cursor-pointer transition-colors group text-white/50',
             selectedId === preset.Id
               ? theme.grayscale
                 ? '!bg-white !text-from'
@@ -165,12 +165,12 @@ onMounted(() => {
                   : 'group-hover:text-mainText',
             ]"
           />
-          <p class="truncate">{{ preset.Name }}</p>
+          <p class="min-w-0 flex-1 truncate">{{ preset.Name }}</p>
         </Container>
       </div>
       <Container
         v-if="selectedPreset"
-        class="space-y-4 flex flex-col p-4 overflow-hidden"
+        class="min-h-0 space-y-4 flex flex-col p-4 overflow-hidden"
       >
         <label class="text-white/50 text-xs pointer-events-none"
           >Dados do uniforme</label
