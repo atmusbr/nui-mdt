@@ -85,12 +85,14 @@ export const useSettingsStore = defineStore("settings", () => {
     },
     Presets: { View: false, Create: false, Delete: false },
     Webhooks: { View: false, Edit: false },
+    Perimeters: { View: false, Create: false, Delete: false },
   });
   const player = ref({ Name: "", Level: 0, Avatar: "", Passport: 0 });
   const services = ref([]);
   const maxReductionArrest = ref(0);
   const maxReductionFine = ref(0);
   const operationsLocations = ref([]);
+  const perimeters = ref({ MinRadius: 10, MaxRadius: 1000 });
   const seizedVehicle = ref({
     vehicle: "",
     plate: "",
@@ -148,6 +150,7 @@ export const useSettingsStore = defineStore("settings", () => {
     maxReductionArrest,
     maxReductionFine,
     operationsLocations,
+    perimeters,
     seizedVehicle,
     howLong,
     selectGroups,
@@ -165,7 +168,14 @@ export const useSettingsStore = defineStore("settings", () => {
             player.value.Passport = res.Player.Passport;
             player.value.Name = res.Player.Name;
             player.value.Level = res.Player.Level;
-            permissions.value = res.Permissions;
+            permissions.value = {
+              ...permissions.value,
+              ...res.Permissions,
+              Perimeters: {
+                ...permissions.value.Perimeters,
+                ...(res.Permissions?.Perimeters || {}),
+              },
+            };
           }
         })
         .finally(() => (loadingPlayer.value = false));

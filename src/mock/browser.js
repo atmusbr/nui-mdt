@@ -96,6 +96,7 @@ if (import.meta.env.DEV && isBrowser()) {
     },
     Presets: { View: true, Create: true, Delete: true },
     Webhooks: { View: true, Edit: true },
+    Perimeters: { View: true, Create: true, Delete: true },
   };
 
   // Patent = posição 1-based na Hierarchy do grupo (a view mostra Hierarchy[Patent-1]).
@@ -340,6 +341,12 @@ if (import.meta.env.DEV && isBrowser()) {
 
   const ok = () => true;
 
+  let perimeterError = false;
+  const perimeterData = {
+    Predefined: [{ Id: "Central", Name: "Banco Central", Active: true, Officer: "Cel. Dev Player" }, { Id: "Paleto", Name: "Paleto", Active: false }, { Id: "Joalheria", Name: "Joalheria", Active: false }],
+    Custom: [{ Id: "mock-1", Name: "Ocorrência na Praça", Distance: 150, Officer: "Cel. Dev Player", Created: now() }],
+  };
+  const perimeterResult = () => perimeterError ? false : perimeterData;
   const callbacks = {
     vrp: { Theme: () => getTheme() },
     mugshot: { Avatar: () => null },
@@ -354,14 +361,39 @@ if (import.meta.env.DEV && isBrowser()) {
         Player: { Passport: 10001, Name: "Cel. Dev Player", Level: 1 },
         Permissions: PERMISSIONS,
       }),
+      Perimeters: perimeterResult,
+      CreatePerimeter: (body) => {
+        if (perimeterError) return false;
+        if (typeof body.Name !== "string" || body.Name.trim().length < 3 || !Number.isInteger(body.Distance) || body.Distance < 10 || body.Distance > 1000) return false;
+        perimeterData.Custom.push({ Id: crypto.randomUUID(), Name: body.Name, Distance: body.Distance, Officer: "Cel. Dev Player", Created: now() });
+        return true;
+      },
+      SetPredefinedPerimeter: (body) => {
+        if (perimeterError) return false;
+        const area = perimeterData.Predefined.find(a => a.Id === body.Id);
+        if (!area) return false;
+        area.Active = body.Active;
+        area.Officer = body.Active ? "Cel. Dev Player" : undefined;
+        return true;
+      },
+      RemovePerimeter: (body) => {
+        if (perimeterError) return false;
+        const index = perimeterData.Custom.findIndex(a => a.Id === body.Id);
+        if (index < 0) return false;
+        perimeterData.Custom.splice(index, 1);
+        return true;
+      },
       Avatar: () => null,
       Config: () => ({
         Groups: [GROUP_KEY],
-        MaxParticipantsOperation: 8,
-        OperationsLocations: [
-          { Name: "Banco Central", Max: 6 },
-          { Name: "Joalheria", Max: 4 },
-        ],
+        Operations: {
+          MaxParticipants: 8,
+          Locations: [
+            { Name: "Banco Central", Max: 6 },
+            { Name: "Joalheria", Max: 4 },
+          ],
+        },
+        Perimeters: { MinRadius: 10, MaxRadius: 1000 },
         MaxReductionFine: 50,
         MaxReductionArrest: 50,
       }),
@@ -491,6 +523,7 @@ if (import.meta.env.DEV && isBrowser()) {
       }),
       UpdateMedal: ok,
       AssignMedal: ok,
+      DestroyMedal: ok,
       RemoveMedal: ok,
 
       Units: (b) => {
@@ -506,6 +539,7 @@ if (import.meta.env.DEV && isBrowser()) {
       }),
       UpdateUnit: ok,
       AssignUnit: ok,
+      DestroyUnit: ok,
       RemoveUnit: ok,
 
       Ranking: () => ({
@@ -726,6 +760,11 @@ if (import.meta.env.DEV && isBrowser()) {
 
   window.nui = {
     send,
+    perimetersLong: () => {
+      perimeterData.Custom = Array.from({ length: 30 }, (_, i) => ({ Id: 'long-' + i, Name: 'Operação policial com nome longo na região central - Setor ' + (i + 1), Distance: 1000, Officer: 'Oficial Responsável com Nome Completo', Created: now() }));
+    },
+    perimetersError: (enabled = true) => { perimeterError = enabled; },
+    perimetersEmpty: () => { perimeterData.Custom = []; perimeterData.Predefined.forEach(a => { a.Active = false; a.Officer = undefined; }); },
     open: () => send("Open"),
     close: () => send("Close"),
     user: (passport = 20001) => send("User", passport),

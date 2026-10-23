@@ -442,7 +442,8 @@ const categories = ref([
         enabled: false,
       },
     ],
-  },{
+  },
+  {
     label: "Registros do Baú",
     icon: markRaw(Chest),
     items: [
@@ -458,6 +459,15 @@ const categories = ref([
         description: "Permite editar os links dos registros",
         enabled: false,
       },
+    ],
+  },
+  {
+    label: "Perímetros",
+    icon: markRaw(Operations),
+    items: [
+      { name: "Perimeters.View", label: "Ver perímetros", description: "Permite consultar áreas e restrições ativas", enabled: false },
+      { name: "Perimeters.Create", label: "Criar e ativar perímetros", description: "Permite criar áreas e ativar locais predefinidos", enabled: false },
+      { name: "Perimeters.Delete", label: "Encerrar perímetros", description: "Permite liberar áreas e encerrar restrições", enabled: false },
     ],
   }
 ]);
@@ -577,6 +587,7 @@ const save = () => {
               Dismiss: false,
               RemoveService: false,
             },
+            Perimeters: { View: false, Create: false, Delete: false },
           };
     });
   fetchNui("SavePermissions", { Permissions: out }).finally(

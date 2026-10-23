@@ -13,6 +13,7 @@ import MenuLink from "@components/MenuLink.vue";
 import Home from "@icons/Home.vue";
 import Consult from "@icons/Consult.vue";
 import Patrol from "@icons/Patrol.vue";
+import MapsLocation01 from "@icons/MapsLocation01.vue";
 import Operations from "@icons/Operations.vue";
 import ArrestRecords from "@icons/ArrestRecords.vue";
 import Arrest from "@icons/Arrest.vue";
@@ -102,8 +103,9 @@ onMounted(() => {
   fetchNui("Config").then((config) => {
     if (config) {
       settings.groups = config.Groups;
-      settings.maxParticipantsOperation = config.MaxParticipantsOperation;
-      settings.operationsLocations = config.OperationsLocations;
+      settings.maxParticipantsOperation = config.Operations?.MaxParticipants || 0;
+      settings.operationsLocations = config.Operations?.Locations || [];
+      settings.perimeters = config.Perimeters || settings.perimeters;
       settings.maxReductionFine =
         config.MaxReductionFine > 100 ? 100 : config.MaxReductionFine;
       settings.maxReductionArrest =
@@ -116,7 +118,7 @@ onMounted(() => {
 <template>
   <div class="relative flex size-full items-center justify-center">
     <Transition name="fade">
-      <div v-if="settings.isOpen" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
+      <div v-if="settings.display" class="absolute z-0 top-0 left-0 size-full bg-default pointer-events-none">
         <div class="opacity-50">
           <Scribble :class="[
             'absolute -top-[25rem] -left-[17.5rem] w-[50rem] h-[50rem] opacity-5',
@@ -184,6 +186,7 @@ onMounted(() => {
               name="Patrol" />
             <MenuLink v-if="settings.permissions.Operations.View" show-label :icon="Operations" title="Operações"
               name="Operations" />
+            <MenuLink v-if="settings.permissions.Perimeters.View" show-label :icon="MapsLocation01" title="Perímetros" name="Perimeters" />
             <MenuLink show-label :icon="ArrestRecords" title="Registro de Prisões" name="ArrestRecords" />
             <p class="px-3 pt-4 text-[0.65rem] font-bold uppercase tracking-widest text-white/30">Operações</p>
             <MenuLink v-if="settings.permissions.Arrest" show-label :icon="Arrest" title="Prender" name="Arrest" />
@@ -239,7 +242,6 @@ onMounted(() => {
 -->
 -->
 <!--
-<!-- legacy tablet markup retained only in source history during this patch -->
 <!--
   <div class="size-full flex items-center justify-center">
     <Transition name="zoom">

@@ -46,7 +46,10 @@ import Permissions from "@views/Permissions.vue";
 import Presets from "@/views/Presets.vue";
 import Webhooks from "@/views/Webhooks.vue";
 
+import Perimeters from "@views/Perimeters.vue";
+
 const routes = [
+  { path: "/Perimeters", name: "Perimeters", component: Perimeters },
   { path: "/", name: "Home", component: Home },
   { path: "/Consult", name: "Consult", component: Consult },
   { path: "/Individual/:id", name: "Individual", component: Individual },
