@@ -339,6 +339,7 @@ if (import.meta.env.DEV && isBrowser()) {
     { Id: 2, Name: "Bravo", Image: "", Officers: [O(10002)] },
   ];
 
+  let presetId = 100;
   const ok = () => true;
 
   let perimeterError = false;
